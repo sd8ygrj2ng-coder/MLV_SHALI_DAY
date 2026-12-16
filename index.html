@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="MLV — Shali Day" />
+  <link rel="apple-touch-icon" href="96F39708-099C-4CAE-9087-C312645ADAD1.jpeg" />
+  <link rel="icon" type="image/jpeg" href="96F39708-099C-4CAE-9087-C312645ADAD1.jpeg" />
+  <title>MLV — Shali Day</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: #0b0f17;
+      color: #f5f7fa;
+      padding: 20px 16px 110px;
+    }
+
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .app-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      object-fit: cover;
+      background: #182235;
+      border: 1px solid #28354d;
+      flex-shrink: 0;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: #9aa7bd;
+    }
+
+    .badge {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #172033;
+      border: 1px solid #2b3b57;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .card {
+      background: #131b29;
+      border: 1px solid #223047;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 16px;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      min-width: 0;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid #2a3a54;
+      background: #0d131f;
+      color: #f5f7fa;
+      font-size: 15px;
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: #2563eb;
+    }
+
+    button {
+      padding: 12px 16px;
+      border: none;
+      border-radius: 12px;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    button.secondary {
+      background: #223047;
+      color: #e2e8f0;
+    }
+
+    button.secondary:hover {
+      background: #2d3f5c;
+    }
+
+    button.danger {
+      background: transparent;
+      color: #f87171;
+      padding: 6px 10px;
+      font-size: 13px;
+    }
+
+    .task-list {
+      list-style: none;
+      margin: 14px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #0d131f;
+      border: 1px solid #1e2a3d;
+    }
+
+    .task-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .task-text {
+      word-break: break-word;
+      font-size: 14px;
+    }
+
+    .task-text.done {
+      text-decoration: line-through;
+      color: #7c8aa3;
+    }
+
+    .plans {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .plan-card {
+      background: #0d131f;
+      border: 1px solid #24334d;
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .plan-card.active {
+      border-color: #22c55e;
+      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.35);
+    }
+
+    .plan-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0 0 4px;
+    }
+
+    .plan-desc {
+      margin: 0 0 12px;
+      font-size: 13px;
+      color: #a3b1c6;
+      line-height: 1.4;
+    }
+
+    .plan-btn {
+      width: 100%;
+    }
+
+    .plan-btn.active-btn {
+      background: #16a34a;
+      cursor: default;
+    }
+
+    .hint {
+      margin: 14px 0 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #9aa7bd;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 420px;
+      background: #131b29;
+      border: 1px solid #2a3a54;
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .modal h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    .modal p {
+      margin: 0 0 12px;
+      font-size: 13px;
+      color: #a3b1c6;
+      line-height: 1.45;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      justify-content: flex-end;
+    }
+
+    .status-msg {
+      margin-top: 8px;
+      font-size: 13px;
+      min-height: 18px;
+    }
+
+    .status-msg.error {
+      color: #f87171;
+    }
+
+    .status-msg.ok {
+      color: #4ade80;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="brand">
+        <img src="96F39708-099C-4CAE-9087-C312645ADAD1.jpeg" alt="MLV — Shali Day" class="app-icon" />
+        <div>
+          <h1>MLV — Shali Day</h1>
+          <p class="subtitle">Планировщик дня и задач</p>
+        </div>
+      </div>
+      <div class="badge" id="limitBadge">0 / 15 · FREE</div>
+    </div>
+
+    <div class="card">
+      <h2>Задачи на день</h2>
+      <form class="row" id="taskForm">
+        <input type="text" id="taskInput" placeholder="Новая задача..." maxlength="160" autocomplete="off" />
+        <button type="submit">Добавить</button>
+      </form>
+      <div class="status-msg" id="taskStatus"></div>
+      <ul class="task-list" id="taskList"></ul>
+    </div>
+
+    <div class="card">
+      <h2>Тарифы и лимиты</h2>
+      <div class="plans">
+        <div class="plan-card" id="card-free">
+          <p class="plan-title">Free</p>
+          <p class="plan-desc">Базовый лимит: 15 задач</p>
+          <button type="button" class="plan-btn" id="btn-free" onclick="selectFree()">Активен</button>
+        </div>
+
+        <div class="plan-card" id="card-plus">
+          <p class="plan-title">Plus</p>
+          <p class="plan-desc">+15 задач к Free<br />Всего: 30 задач</p>
+          <button type="button" class="plan-btn" id="btn-plus" onclick="openModal('plus')">Активировать</button>
+        </div>
+
+        <div class="plan-card" id="card-pro">
+          <p class="plan-title">Pro</p>
+          <p class="plan-desc">+70 задач сверх Plus<br />Всего: 100 задач</p>
+          <button type="button" class="plan-btn" id="btn-pro" onclick="openModal('pro')">Активировать</button>
+        </div>
+      </div>
+
+      <p class="hint">
+        Для подключения Plus или Pro переведи оплату по реквизитам, напиши мне для получения кода активации и введи его в окне активации тарифа.
+      </p>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <h3 id="modalTitle">Активация тарифа</h3>
+      <p id="modalDesc">Введите код активации для разблокировки лимита задач.</p>
+      <input type="text" id="codeInput" placeholder="Введите код активации..." autocomplete="off" />
+      <div class="status-msg" id="modalStatus"></div>
+      <div class="modal-actions">
+        <button type="button" class="secondary" onclick="closeModal()">Отмена</button>
+        <button type="button" onclick="confirmCode()">Подтвердить</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "mlv_shali_day_state_v1";
+
+    // Замени коды на свои перед публикацией
+    const ACTIVATION_CODES = {
+      plus: ["SHALI-PLUS-30"],
+      pro: ["SHALI-PRO-100"]
+    };
+
+    const PLAN_LIMITS = {
+      free: 15,
+      plus: 30,
+      pro: 100
+    };
+
+    let state = loadState();
+    let pendingPlan = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          return { plan: "free", tasks: [] };
+        }
+        const parsed = JSON.parse(raw);
+        return {
+          plan: PLAN_LIMITS[parsed.plan] ? parsed.plan : "free",
+          tasks: Array.isArray(parsed.tasks) ? parsed.tasks : []
+        };
+      } catch (e) {
+        return { plan: "free", tasks: [] };
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function getLimit() {
+      return PLAN_LIMITS[state.plan] || 15;
+    }
+
+    function render() {
+      const limit = getLimit();
+      const count = state.tasks.length;
+      const badge = document.getElementById("limitBadge");
+      badge.textContent = `${count} / ${limit} · ${state.plan.toUpperCase()}`;
+
+      ["free", "plus", "pro"].forEach((p) => {
+        const card = document.getElementById(`card-${p}`);
+        const btn = document.getElementById(`btn-${p}`);
+        const isCurrent = state.plan === p;
+
+        card.classList.toggle("active", isCurrent);
+        if (p === "free") {
+          btn.textContent = isCurrent ? "Активен" : "Перейти на Free";
+          btn.classList.toggle("active-btn", isCurrent);
+        } else {
+          btn.textContent = isCurrent ? "Активен" : "Активировать";
+          btn.classList.toggle("active-btn", isCurrent);
+        }
+      });
+
+      const list = document.getElementById("taskList");
+      list.innerHTML = "";
+
+      state.tasks.forEach((task) => {
+        const li = document.createElement("li");
+        li.className = "task-item";
+
+        const left = document.createElement("div");
+        left.className = "task-left";
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = Boolean(task.done);
+        checkbox.addEventListener("change", () => {
+          task.done = checkbox.checked;
+          saveState();
+          render();
+        });
+
+        const span = document.createElement("span");
+        span.className = "task-text" + (task.done ? " done" : "");
+        span.textContent = task.text;
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "danger";
+        delBtn.textContent = "Удалить";
+        delBtn.addEventListener("click", () => {
+          state.tasks = state.tasks.filter((t) => t.id !== task.id);
+          saveState();
+          document.getElementById("taskStatus").textContent = "";
+          render();
+        });
+
+        left.appendChild(checkbox);
+        left.appendChild(span);
+        li.appendChild(left);
+        li.appendChild(delBtn);
+        list.appendChild(li);
+      });
+    }
+
+    document.getElementById("taskForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("taskInput");
+      const status = document.getElementById("taskStatus");
+      const text = input.value.trim();
+
+      if (!text) {
+        status.textContent = "Введите текст задачи.";
+        status.className = "status-msg error";
+        return;
+      }
+
+      const limit = getLimit();
+      if (state.tasks.length >= limit) {
+        status.textContent = `Достигнут лимит тарифа (${limit} задач). Активируйте Plus или Pro.`;
+        status.className = "status-msg error";
+        return;
+      }
+
+      state.tasks.push({
+        id: Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+        text,
+        done: false
+      });
+
+      input.value = "";
+      status.textContent = "";
+      saveState();
+      render();
+    });
+
+    function selectFree() {
+      if (state.plan === "free") return;
+      state.plan = "free";
+      saveState();
+      document.getElementById("taskStatus").textContent = "";
+      render();
+    }
+
+    function openModal(plan) {
+      if (state.plan === plan) return;
+      pendingPlan = plan;
+      const title = document.getElementById("modalTitle");
+      const desc = document.getElementById("modalDesc");
+      const codeInput = document.getElementById("codeInput");
+      const modalStatus = document.getElementById("modalStatus");
+
+      const planLabel = plan.toUpperCase();
+      const limit = PLAN_LIMITS[plan];
+      title.textContent = `Активация ${planLabel}`;
+      desc.textContent = `Введите код активации для тарифа ${planLabel} (лимит до ${limit} задач).`;
+      codeInput.value = "";
+      modalStatus.textContent = "";
+      modalStatus.className = "status-msg";
+
+      document.getElementById("modalBackdrop").classList.add("open");
+      setTimeout(() => codeInput.focus(), 50);
+    }
+
+    function closeModal() {
+      pendingPlan = null;
+      document.getElementById("modalBackdrop").classList.remove("open");
+    }
+
+    function confirmCode() {
+      if (!pendingPlan) return;
+      const codeInput = document.getElementById("codeInput");
+      const modalStatus = document.getElementById("modalStatus");
+      const entered = codeInput.value.trim().toUpperCase();
+
+      const validCodes = (ACTIVATION_CODES[pendingPlan] || []).map((c) => c.toUpperCase());
+
+      if (!entered || !validCodes.includes(entered)) {
+        modalStatus.textContent = "Неверный код активации.";
+        modalStatus.className = "status-msg error";
+        return;
+      }
+
+      state.plan = pendingPlan;
+      saveState();
+      document.getElementById("taskStatus").textContent = "";
+      modalStatus.textContent = "Тариф активирован!";
+      modalStatus.className = "status-msg ok";
+
+      setTimeout(() => {
+        closeModal();
+        render();
+      }, 350);
+    }
+
+    document.getElementById("codeInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        confirmCode();
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
